@@ -7,6 +7,7 @@ import com.oscar.proyectPilot.service.ContractService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,22 +20,26 @@ public class ContractController {
     private final ContractService contractService;
 
     @GetMapping
+    @PreAuthorize("hasAuthority('ADMIN')")
     public List<ContractResponse> findAll() {
         return contractService.findAll();
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ContractResponse findById(@PathVariable Long id) {
         return contractService.findById(id);
     }
 
     @PostMapping
+    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
     public ContractResponse create(@Valid @RequestBody CreateContractRequest request) {
         return contractService.create(request);
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public ContractResponse update(
             @PathVariable Long id,
             @Valid @RequestBody UpdateContractRequest request) {
@@ -43,9 +48,9 @@ public class ContractController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         contractService.delete(id);
     }
-
 }

@@ -1,6 +1,7 @@
 package com.oscar.proyectPilot.dtoRequest;
 
 import com.oscar.proyectPilot.enums.UserStatus;
+import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
 @Getter
@@ -27,4 +28,9 @@ public class UpdateUserRequest {
     private String timezone;
 
     private UserStatus status;
+
+    @NotNull(message = "Role is required")
+    private Long roleId;
+
+
 }

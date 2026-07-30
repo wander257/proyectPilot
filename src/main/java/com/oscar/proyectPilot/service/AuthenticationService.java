@@ -1,4 +1,11 @@
+
 package com.oscar.proyectPilot.service;
 
-public class AuthenticationService {
+import com.oscar.proyectPilot.dtoRequest.LoginRequest;
+import com.oscar.proyectPilot.dtoResponse.LoginResponse;
+
+public interface AuthenticationService {
+
+    LoginResponse authenticate(LoginRequest request);
+
 }

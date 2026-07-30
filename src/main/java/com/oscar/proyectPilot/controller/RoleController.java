@@ -7,6 +7,7 @@ import com.oscar.proyectPilot.service.RoleService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,7 +19,10 @@ public class RoleController {
 
     private final RoleService roleService;
 
+
+
     @GetMapping
+    @PreAuthorize("hasAuthority('ADMIN')")
     public List<RoleResponse> findAll() {
         return roleService.findAll();
     }
@@ -29,12 +33,15 @@ public class RoleController {
     }
 
     @PostMapping
+    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
     public RoleResponse create(@Valid @RequestBody CreateRoleRequest request) {
         return roleService.create(request);
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
+
     public RoleResponse update(
             @PathVariable Long id,
             @Valid @RequestBody UpdateRoleRequest request) {
@@ -43,6 +50,7 @@ public class RoleController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         roleService.delete(id);

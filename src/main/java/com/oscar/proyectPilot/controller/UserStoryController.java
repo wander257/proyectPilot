@@ -7,6 +7,7 @@ import com.oscar.proyectPilot.service.UserStoryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,16 +20,19 @@ public class UserStoryController {
     private final UserStoryService userStoryService;
 
     @GetMapping
+    @PreAuthorize("hasAuthority('ADMIN')")
     public List<UserStoryResponse> findAll() {
         return userStoryService.findAll();
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public UserStoryResponse findById(@PathVariable Long id) {
         return userStoryService.findById(id);
     }
 
     @PostMapping
+    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
     public UserStoryResponse create(
             @Valid @RequestBody CreateUserStoryRequest request) {
@@ -37,6 +41,7 @@ public class UserStoryController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public UserStoryResponse update(
             @PathVariable Long id,
             @Valid @RequestBody UpdateUserStoryRequest request) {
@@ -45,9 +50,9 @@ public class UserStoryController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         userStoryService.delete(id);
     }
-
 }

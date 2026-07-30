@@ -1,4 +1,3 @@
-
 package com.oscar.proyectPilot.service.impl;
 
 import com.oscar.proyectPilot.dtoRequest.CreateCompanyRequest;
@@ -23,7 +22,6 @@ public class CompanyServiceImpl implements CompanyService {
 
     @Override
     public List<CompanyResponse> findAll() {
-
         return companyRepository.findAll()
                 .stream()
                 .map(companyMapper::toResponse)
@@ -73,5 +71,4 @@ public class CompanyServiceImpl implements CompanyService {
 
         companyRepository.delete(company);
     }
-
 }

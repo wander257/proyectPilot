@@ -17,4 +17,5 @@ public interface RoleService {
     RoleResponse update(Long id, UpdateRoleRequest request);
 
     void delete(Long id);
+
 }

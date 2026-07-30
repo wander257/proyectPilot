@@ -49,5 +49,8 @@ public class User extends BaseEntity {
 
     @Column(name = "last_login")
     private java.time.LocalDateTime lastLogin;
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "role_id", nullable = false)
+    private Role role;
 
 }

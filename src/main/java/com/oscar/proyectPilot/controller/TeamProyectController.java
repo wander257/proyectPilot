@@ -7,6 +7,7 @@ import com.oscar.proyectPilot.service.TeamProyectService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,16 +20,19 @@ public class TeamProyectController {
     private final TeamProyectService teamProyectService;
 
     @GetMapping
+    @PreAuthorize("hasAuthority('ADMIN')")
     public List<TeamProyectResponse> findAll() {
         return teamProyectService.findAll();
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public TeamProyectResponse findById(@PathVariable Long id) {
         return teamProyectService.findById(id);
     }
 
     @PostMapping
+    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
     public TeamProyectResponse create(
             @Valid @RequestBody CreateTeamProyectRequest request) {
@@ -37,6 +41,7 @@ public class TeamProyectController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public TeamProyectResponse update(
             @PathVariable Long id,
             @Valid @RequestBody UpdateTeamProyectRequest request) {
@@ -45,9 +50,9 @@ public class TeamProyectController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         teamProyectService.delete(id);
     }
-
 }

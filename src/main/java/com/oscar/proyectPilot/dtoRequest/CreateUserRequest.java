@@ -45,4 +45,7 @@ public class CreateUserRequest {
 
     @NotNull(message = "Status is required")
     private UserStatus status;
+
+    @NotNull(message = "Role is required")
+    private Long roleId;
 }

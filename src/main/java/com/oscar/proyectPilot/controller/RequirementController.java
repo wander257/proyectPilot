@@ -7,6 +7,7 @@ import com.oscar.proyectPilot.service.RequirementService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,16 +20,19 @@ public class RequirementController {
     private final RequirementService requirementService;
 
     @GetMapping
+    @PreAuthorize("hasAuthority('ADMIN')")
     public List<RequirementResponse> findAll() {
         return requirementService.findAll();
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public RequirementResponse findById(@PathVariable Long id) {
         return requirementService.findById(id);
     }
 
     @PostMapping
+    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
     public RequirementResponse create(
             @Valid @RequestBody CreateRequirementRequest request) {
@@ -37,6 +41,7 @@ public class RequirementController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public RequirementResponse update(
             @PathVariable Long id,
             @Valid @RequestBody UpdateRequirementRequest request) {
@@ -45,9 +50,9 @@ public class RequirementController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         requirementService.delete(id);
     }
-
 }

@@ -18,7 +18,6 @@ import java.util.List;
 public class RoleServiceImpl implements RoleService {
 
     private final RoleRepository roleRepository;
-
     private final RoleMapper roleMapper;
 
     @Override
@@ -33,7 +32,8 @@ public class RoleServiceImpl implements RoleService {
     public RoleResponse findById(Long id) {
 
         Role role = roleRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Role not found"));
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Role not found with id: " + id));
 
         return roleMapper.toResponse(role);
     }
@@ -43,29 +43,31 @@ public class RoleServiceImpl implements RoleService {
 
         Role role = roleMapper.toEntity(request);
 
-        Role savedRole = roleRepository.save(role);
+        role = roleRepository.save(role);
 
-        return roleMapper.toResponse(savedRole);
+        return roleMapper.toResponse(role);
     }
 
     @Override
     public RoleResponse update(Long id, UpdateRoleRequest request) {
 
         Role role = roleRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Role not found"));
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Role not found with id: " + id));
 
         roleMapper.updateEntity(request, role);
 
-        Role updatedRole = roleRepository.save(role);
+        role = roleRepository.save(role);
 
-        return roleMapper.toResponse(updatedRole);
+        return roleMapper.toResponse(role);
     }
 
     @Override
     public void delete(Long id) {
-        Role role = roleRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Role not found"));
 
+        Role role = roleRepository.findById(id)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("Role not found with id: " + id));
 
         roleRepository.delete(role);
     }

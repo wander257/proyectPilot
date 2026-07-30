@@ -7,6 +7,7 @@ import com.oscar.proyectPilot.service.TaskService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,16 +20,19 @@ public class TaskController {
     private final TaskService taskService;
 
     @GetMapping
+    @PreAuthorize("hasAuthority(\"ADMIN\")")
     public List<TaskResponse> findAll() {
         return taskService.findAll();
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"ADMIN\")")
     public TaskResponse findById(@PathVariable Long id) {
         return taskService.findById(id);
     }
 
     @PostMapping
+    @PreAuthorize("hasAuthority(\"ADMIN\")")
     @ResponseStatus(HttpStatus.CREATED)
     public TaskResponse create(
             @Valid @RequestBody CreateTaskRequest request) {
@@ -37,6 +41,7 @@ public class TaskController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"ADMIN\")")
     public TaskResponse update(
             @PathVariable Long id,
             @Valid @RequestBody UpdateTaskRequest request) {
@@ -45,9 +50,9 @@ public class TaskController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority(\"ADMIN\")")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         taskService.delete(id);
     }
-
 }

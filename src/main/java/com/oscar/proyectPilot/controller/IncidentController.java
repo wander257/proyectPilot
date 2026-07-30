@@ -7,6 +7,7 @@ import com.oscar.proyectPilot.service.IncidentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,16 +20,19 @@ public class IncidentController {
     private final IncidentService incidentService;
 
     @GetMapping
+    @PreAuthorize("hasAuthority('ADMIN')")
     public List<IncidentResponse> findAll() {
         return incidentService.findAll();
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public IncidentResponse findById(@PathVariable Long id) {
         return incidentService.findById(id);
     }
 
     @PostMapping
+    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
     public IncidentResponse create(
             @Valid @RequestBody CreateIncidentRequest request) {
@@ -37,6 +41,7 @@ public class IncidentController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
     public IncidentResponse update(
             @PathVariable Long id,
             @Valid @RequestBody UpdateIncidentRequest request) {
@@ -45,9 +50,9 @@ public class IncidentController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         incidentService.delete(id);
     }
-
 }

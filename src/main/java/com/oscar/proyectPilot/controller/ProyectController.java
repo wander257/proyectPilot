@@ -1,4 +1,3 @@
-
 package com.oscar.proyectPilot.controller;
 
 import com.oscar.proyectPilot.dtoRequest.CreateProyectRequest;
@@ -21,26 +20,28 @@ public class ProyectController {
     private final ProyectService proyectService;
 
     @GetMapping
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER','DEVELOPER','CLIENT')")
     public List<ProyectResponse> findAll() {
         return proyectService.findAll();
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER','DEVELOPER','CLIENT')")
     public ProyectResponse findById(@PathVariable Long id) {
         return proyectService.findById(id);
     }
 
     @PostMapping
-    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
-    public ProyectResponse create(@Valid @RequestBody CreateProyectRequest request) {
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER')")
+    public ProyectResponse create(
+            @Valid @RequestBody CreateProyectRequest request) {
+
         return proyectService.create(request);
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER')")
     public ProyectResponse update(
             @PathVariable Long id,
             @Valid @RequestBody UpdateProyectRequest request) {
@@ -49,9 +50,10 @@ public class ProyectController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasRole('ADMIN')")
     public void delete(@PathVariable Long id) {
         proyectService.delete(id);
     }
+
 }

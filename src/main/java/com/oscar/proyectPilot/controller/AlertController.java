@@ -20,26 +20,28 @@ public class AlertController {
     private final AlertService alertService;
 
     @GetMapping
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER','DEVELOPER')")
     public List<AlertResponse> findAll() {
         return alertService.findAll();
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER','DEVELOPER')")
     public AlertResponse findById(@PathVariable Long id) {
         return alertService.findById(id);
     }
 
     @PostMapping
-    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
-    public AlertResponse create(@Valid @RequestBody CreateAlertRequest request) {
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER')")
+    public AlertResponse create(
+            @Valid @RequestBody CreateAlertRequest request) {
+
         return alertService.create(request);
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER')")
     public AlertResponse update(
             @PathVariable Long id,
             @Valid @RequestBody UpdateAlertRequest request) {
@@ -48,9 +50,10 @@ public class AlertController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasRole('ADMIN')")
     public void delete(@PathVariable Long id) {
         alertService.delete(id);
     }
+
 }

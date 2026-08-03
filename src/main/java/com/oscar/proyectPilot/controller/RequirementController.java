@@ -20,20 +20,20 @@ public class RequirementController {
     private final RequirementService requirementService;
 
     @GetMapping
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER','DEVELOPER')")
     public List<RequirementResponse> findAll() {
         return requirementService.findAll();
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER','DEVELOPER')")
     public RequirementResponse findById(@PathVariable Long id) {
         return requirementService.findById(id);
     }
 
     @PostMapping
-    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER')")
     public RequirementResponse create(
             @Valid @RequestBody CreateRequirementRequest request) {
 
@@ -41,7 +41,7 @@ public class RequirementController {
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER')")
     public RequirementResponse update(
             @PathVariable Long id,
             @Valid @RequestBody UpdateRequirementRequest request) {
@@ -50,9 +50,10 @@ public class RequirementController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasRole('ADMIN')")
     public void delete(@PathVariable Long id) {
         requirementService.delete(id);
     }
+
 }

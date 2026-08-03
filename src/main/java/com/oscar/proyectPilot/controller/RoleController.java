@@ -19,29 +19,29 @@ public class RoleController {
 
     private final RoleService roleService;
 
-
-
     @GetMapping
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER')")
     public List<RoleResponse> findAll() {
         return roleService.findAll();
     }
 
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER')")
     public RoleResponse findById(@PathVariable Long id) {
         return roleService.findById(id);
     }
 
     @PostMapping
-    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
-    public RoleResponse create(@Valid @RequestBody CreateRoleRequest request) {
+    @PreAuthorize("hasRole('ADMIN')")
+    public RoleResponse create(
+            @Valid @RequestBody CreateRoleRequest request) {
+
         return roleService.create(request);
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
-
+    @PreAuthorize("hasRole('ADMIN')")
     public RoleResponse update(
             @PathVariable Long id,
             @Valid @RequestBody UpdateRoleRequest request) {
@@ -50,9 +50,10 @@ public class RoleController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasRole('ADMIN')")
     public void delete(@PathVariable Long id) {
         roleService.delete(id);
     }
+
 }

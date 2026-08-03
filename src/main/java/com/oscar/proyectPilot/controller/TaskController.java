@@ -20,20 +20,20 @@ public class TaskController {
     private final TaskService taskService;
 
     @GetMapping
-    @PreAuthorize("hasAuthority(\"ADMIN\")")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER','DEVELOPER','CLIENT')")
     public List<TaskResponse> findAll() {
         return taskService.findAll();
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority(\"ADMIN\")")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER','DEVELOPER','CLIENT')")
     public TaskResponse findById(@PathVariable Long id) {
         return taskService.findById(id);
     }
 
     @PostMapping
-    @PreAuthorize("hasAuthority(\"ADMIN\")")
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER','DEVELOPER')")
     public TaskResponse create(
             @Valid @RequestBody CreateTaskRequest request) {
 
@@ -41,7 +41,7 @@ public class TaskController {
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority(\"ADMIN\")")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER','DEVELOPER')")
     public TaskResponse update(
             @PathVariable Long id,
             @Valid @RequestBody UpdateTaskRequest request) {
@@ -50,9 +50,10 @@ public class TaskController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAuthority(\"ADMIN\")")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasRole('ADMIN')")
     public void delete(@PathVariable Long id) {
         taskService.delete(id);
     }
+
 }

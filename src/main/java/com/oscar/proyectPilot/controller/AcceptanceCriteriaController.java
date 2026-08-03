@@ -20,20 +20,20 @@ public class AcceptanceCriteriaController {
     private final AcceptanceCriteriaService acceptanceCriteriaService;
 
     @GetMapping
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER','DEVELOPER')")
     public List<AcceptanceCriteriaResponse> findAll() {
         return acceptanceCriteriaService.findAll();
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER','DEVELOPER')")
     public AcceptanceCriteriaResponse findById(@PathVariable Long id) {
         return acceptanceCriteriaService.findById(id);
     }
 
     @PostMapping
-    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER')")
     public AcceptanceCriteriaResponse create(
             @Valid @RequestBody CreateAcceptanceCriteriaRequest request) {
 
@@ -41,7 +41,7 @@ public class AcceptanceCriteriaController {
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER')")
     public AcceptanceCriteriaResponse update(
             @PathVariable Long id,
             @Valid @RequestBody UpdateAcceptanceCriteriaRequest request) {
@@ -50,9 +50,10 @@ public class AcceptanceCriteriaController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasRole('ADMIN')")
     public void delete(@PathVariable Long id) {
         acceptanceCriteriaService.delete(id);
     }
+
 }

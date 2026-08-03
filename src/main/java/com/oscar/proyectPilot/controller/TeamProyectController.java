@@ -20,20 +20,20 @@ public class TeamProyectController {
     private final TeamProyectService teamProyectService;
 
     @GetMapping
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER')")
     public List<TeamProyectResponse> findAll() {
         return teamProyectService.findAll();
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER')")
     public TeamProyectResponse findById(@PathVariable Long id) {
         return teamProyectService.findById(id);
     }
 
     @PostMapping
-    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER')")
     public TeamProyectResponse create(
             @Valid @RequestBody CreateTeamProyectRequest request) {
 
@@ -41,7 +41,7 @@ public class TeamProyectController {
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER')")
     public TeamProyectResponse update(
             @PathVariable Long id,
             @Valid @RequestBody UpdateTeamProyectRequest request) {
@@ -50,9 +50,10 @@ public class TeamProyectController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasRole('ADMIN')")
     public void delete(@PathVariable Long id) {
         teamProyectService.delete(id);
     }
+
 }

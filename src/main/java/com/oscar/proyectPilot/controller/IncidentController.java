@@ -20,20 +20,20 @@ public class IncidentController {
     private final IncidentService incidentService;
 
     @GetMapping
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER','DEVELOPER')")
     public List<IncidentResponse> findAll() {
         return incidentService.findAll();
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER','DEVELOPER')")
     public IncidentResponse findById(@PathVariable Long id) {
         return incidentService.findById(id);
     }
 
     @PostMapping
-    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER','DEVELOPER')")
     public IncidentResponse create(
             @Valid @RequestBody CreateIncidentRequest request) {
 
@@ -41,7 +41,7 @@ public class IncidentController {
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER','DEVELOPER')")
     public IncidentResponse update(
             @PathVariable Long id,
             @Valid @RequestBody UpdateIncidentRequest request) {
@@ -50,9 +50,10 @@ public class IncidentController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasRole('ADMIN')")
     public void delete(@PathVariable Long id) {
         incidentService.delete(id);
     }
+
 }

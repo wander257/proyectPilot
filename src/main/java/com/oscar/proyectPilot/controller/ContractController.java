@@ -20,26 +20,28 @@ public class ContractController {
     private final ContractService contractService;
 
     @GetMapping
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER','CLIENT')")
     public List<ContractResponse> findAll() {
         return contractService.findAll();
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER','CLIENT')")
     public ContractResponse findById(@PathVariable Long id) {
         return contractService.findById(id);
     }
 
     @PostMapping
-    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
-    public ContractResponse create(@Valid @RequestBody CreateContractRequest request) {
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER')")
+    public ContractResponse create(
+            @Valid @RequestBody CreateContractRequest request) {
+
         return contractService.create(request);
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER')")
     public ContractResponse update(
             @PathVariable Long id,
             @Valid @RequestBody UpdateContractRequest request) {
@@ -48,9 +50,10 @@ public class ContractController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasRole('ADMIN')")
     public void delete(@PathVariable Long id) {
         contractService.delete(id);
     }
+
 }

@@ -20,26 +20,28 @@ public class CompanyController {
     private final CompanyService companyService;
 
     @GetMapping
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER')")
     public List<CompanyResponse> findAll() {
         return companyService.findAll();
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER')")
     public CompanyResponse findById(@PathVariable Long id) {
         return companyService.findById(id);
     }
 
     @PostMapping
-    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
-    public CompanyResponse create(@Valid @RequestBody CreateCompanyRequest request) {
+    @PreAuthorize("hasRole('ADMIN')")
+    public CompanyResponse create(
+            @Valid @RequestBody CreateCompanyRequest request) {
+
         return companyService.create(request);
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasRole('ADMIN')")
     public CompanyResponse update(
             @PathVariable Long id,
             @Valid @RequestBody UpdateCompanyRequest request) {
@@ -48,9 +50,10 @@ public class CompanyController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasRole('ADMIN')")
     public void delete(@PathVariable Long id) {
         companyService.delete(id);
     }
+
 }

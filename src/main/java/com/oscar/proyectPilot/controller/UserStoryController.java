@@ -20,20 +20,20 @@ public class UserStoryController {
     private final UserStoryService userStoryService;
 
     @GetMapping
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER','DEVELOPER','CLIENT')")
     public List<UserStoryResponse> findAll() {
         return userStoryService.findAll();
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER','DEVELOPER','CLIENT')")
     public UserStoryResponse findById(@PathVariable Long id) {
         return userStoryService.findById(id);
     }
 
     @PostMapping
-    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER','DEVELOPER')")
     public UserStoryResponse create(
             @Valid @RequestBody CreateUserStoryRequest request) {
 
@@ -41,7 +41,7 @@ public class UserStoryController {
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER','DEVELOPER')")
     public UserStoryResponse update(
             @PathVariable Long id,
             @Valid @RequestBody UpdateUserStoryRequest request) {
@@ -50,9 +50,10 @@ public class UserStoryController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasRole('ADMIN')")
     public void delete(@PathVariable Long id) {
         userStoryService.delete(id);
     }
+
 }

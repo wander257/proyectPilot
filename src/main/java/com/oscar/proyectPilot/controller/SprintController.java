@@ -20,26 +20,28 @@ public class SprintController {
     private final SprintService sprintService;
 
     @GetMapping
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER','DEVELOPER','CLIENT')")
     public List<SprintResponse> findAll() {
         return sprintService.findAll();
     }
 
     @GetMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER','DEVELOPER','CLIENT')")
     public SprintResponse findById(@PathVariable Long id) {
         return sprintService.findById(id);
     }
 
     @PostMapping
-    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
-    public SprintResponse create(@Valid @RequestBody CreateSprintRequest request) {
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER')")
+    public SprintResponse create(
+            @Valid @RequestBody CreateSprintRequest request) {
+
         return sprintService.create(request);
     }
 
     @PutMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
+    @PreAuthorize("hasAnyRole('ADMIN','PROJECT_MANAGER')")
     public SprintResponse update(
             @PathVariable Long id,
             @Valid @RequestBody UpdateSprintRequest request) {
@@ -48,9 +50,10 @@ public class SprintController {
     }
 
     @DeleteMapping("/{id}")
-    @PreAuthorize("hasAuthority('ADMIN')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
+    @PreAuthorize("hasRole('ADMIN')")
     public void delete(@PathVariable Long id) {
         sprintService.delete(id);
     }
+
 }
